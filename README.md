@@ -18,6 +18,10 @@ The service provider is discovered through `extra.laravel.providers`. To change 
 php artisan vendor:publish --tag=aether-logo-list-config
 ```
 
+## License
+
+MIT. See [`LICENSE`](LICENSE).
+
 ## Development
 
 Developing against a host application is covered in [the development guide](docs/DEVELOPMENT.md), and the Packagist and Marketplace steps in [the submission checklist](docs/SUBMISSION.md). `composer ci` runs the whole gate.

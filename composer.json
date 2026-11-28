@@ -1,6 +1,7 @@
 {
     "name": "uams-web/aether-logo-list",
     "description": "A Statamic add-on for the logo list items collection and its category and label taxonomies, shared across UAMS sites.",
+    "license": "MIT",
     "keywords": [
         "statamic",
         "statamic-addon",
