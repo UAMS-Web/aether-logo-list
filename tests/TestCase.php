@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace UAMSWeb\Aether\LogoList\Tests;
 
 use Illuminate\Foundation\Application;
+use Statamic\Facades\Fieldset;
 use Statamic\Testing\AddonTestCase;
 use UAMSWeb\Aether\LogoList\ServiceProvider;
+use UAMSWeb\Aether\PageBuilder\ServiceProvider as PageBuilderServiceProvider;
 
 /**
  * Base class for the Integration suite: boots a minimal Statamic through
@@ -49,6 +51,36 @@ abstract class TestCase extends AddonTestCase
         if ($path !== null) {
             $app['config']->set('cache.stores.outpost.path', $path);
         }
+    }
+
+    /**
+     * Point the host fieldset directory at the stub copies of the fieldsets the blueprints and the block
+     * import by their unprefixed handles, which the host application owns.
+     */
+    #[\Override]
+    protected function setUp(): void
+    {
+        // Boot first, then give the fieldset repository the stubs
+        parent::setUp();
+        Fieldset::setDirectory(__DIR__.'/Fixtures/host-fieldsets');
+    }
+
+    /**
+     * Boot the page builder add-on ahead of this one, as a host does, so its block registry is bound
+     * and already holds the blocks it ships when this add-on registers its own.
+     *
+     * @param  Application  $app  The application being configured.
+     * @return list<class-string> The providers to register, in boot order.
+     */
+    #[\Override]
+    protected function getPackageProviders($app)
+    {
+        // Put the page builder provider directly before this add-on's
+        $providers = parent::getPackageProviders($app);
+        $at = array_search($this->addonServiceProvider, $providers, true);
+        array_splice($providers, $at === false ? \count($providers) : $at, 0, [PageBuilderServiceProvider::class]);
+
+        return $providers;
     }
 
     /**

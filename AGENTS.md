@@ -47,7 +47,7 @@ Skills: [`code-quality`](.claude/skills/code-quality/SKILL.md), [`decision-log`]
 
 ## About this repository
 
-A Statamic add-on (`uams-web/aether-logo-list`, namespace `UAMSWeb\Aether\LogoList`). It holds the logo list items collection and its category and label taxonomies, shared by the UAMS sites that show logo lists. It is a Composer library with no `artisan`, `.env`, database or front end of its own; a host application boots it through `extra.laravel.providers`. The `statamic-package-conventions` skill covers what that changes.
+A Statamic add-on (`uams-web/aether-logo-list`, namespace `UAMSWeb\Aether\LogoList`). It holds the logo list items collection and its category and label collections, shared by the UAMS sites that show logo lists. It is a Composer library with no `artisan`, `.env`, database or front end of its own; a host application boots it through `extra.laravel.providers`. The `statamic-package-conventions` skill covers what that changes.
 
 ### Commands
 

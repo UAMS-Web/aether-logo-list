@@ -1,0 +1,127 @@
+<?php
+
+declare(strict_types=1);
+
+use Illuminate\Support\Facades\View;
+use Statamic\Facades\Antlers;
+use Statamic\Facades\Collection;
+use Statamic\Facades\Entry;
+use Statamic\Testing\Concerns\PreventsSavingStacheItemsToDisk;
+use UAMSWeb\Aether\LogoList\Tests\Fixtures\SafeCount;
+use UAMSWeb\Aether\PageBuilder\BlockRegistry;
+use UAMSWeb\Aether\PageBuilder\Tags\PageBuilderBlockAutoId;
+
+uses(PreventsSavingStacheItemsToDisk::class);
+
+/**
+ * The block view renders the seeded logo list items, which needs the page builder's own views and the
+ * host's `safe_count` modifier (stubbed here), neither of which this add-on ships.
+ *
+ * @command  vendor/bin/pest tests/Integration/LogoListBlockRenderTest.php
+ */
+
+/**
+ * Save one entry in the in-memory Stache.
+ *
+ * @param  array<string, mixed>  $data  The entry data.
+ */
+function saveLogoEntry(string $collection, string $id, string $slug, array $data): void
+{
+    /** @var Statamic\Entries\Entry $entry */
+    $entry = Entry::make();
+    $entry->collection($collection);
+    $entry->id($id);
+    $entry->slug($slug);
+    $entry->data($data);
+    $entry->save();
+}
+
+/**
+ * Seed one category, one label and two items in the in-memory Stache.
+ */
+function seedLogoList(): void
+{
+    // Make the three collections findable
+    foreach (['logo_list_items', 'logos_item_categories', 'logos_item_labels'] as $handle) {
+        Collection::make($handle)->save();
+    }
+
+    // Save a category, a label and two items filed under them
+    saveLogoEntry('logos_item_categories', 'cat-1', 'colleges', ['title' => 'Colleges']);
+    saveLogoEntry('logos_item_labels', 'lbl-1', 'industry', ['title' => 'Industry']);
+    saveLogoEntry('logo_list_items', 'item-1', 'zeta', [
+        'title' => 'Zeta entry',
+        'logo_title' => 'Zeta Corp',
+        'logos_item_categories' => ['cat-1'],
+        'logos_item_labels' => ['lbl-1'],
+        'logo_shortdescr' => 'Makes zeta things.',
+    ]);
+    saveLogoEntry('logo_list_items', 'item-2', 'acme', [
+        'title' => 'Acme entry',
+        'logo_title' => 'Acme Corp',
+        'logos_item_categories' => ['cat-1'],
+    ]);
+}
+
+/**
+ * Render the block view with a block configuration.
+ *
+ * @param  array<string, mixed>  $overrides  Block fields that replace the defaults.
+ */
+function renderLogoListBlock(array $overrides = []): string
+{
+    // Give the view the page builder's partials and the host's modifier
+    SafeCount::register();
+    PageBuilderBlockAutoId::register();
+    View::addLocation(\dirname((string) new ReflectionClass(BlockRegistry::class)->getFileName(), 2).'/resources/views');
+
+    // Render the view from this add-on with the block's fields in scope
+    $block = array_merge([
+        'block_heading' => 'Our Partners',
+        'background_color' => 'bg-white',
+        'logo_list_layout' => 'grid',
+        'logo_list_labels' => false,
+        'logo_list_links' => false,
+        'more_query' => false,
+        'logo_list_filter_category' => ['cat-1'],
+        'logo_list_filter_category_logic' => 'any',
+        'logo_list_width' => 'alignfull',
+        'logo_list_titles' => true,
+        'logo_list_shortdescr' => false,
+        'logo_list_sort' => [['sort_by' => 'title', 'sort_order' => 'asc']],
+    ], $overrides);
+
+    // Read the text the way a visitor does: widont joins a title's last two words with a non-breaking space
+    return str_replace('&nbsp;', ' ', (string) Antlers::parse('{{ partial:page_builder/uamsweb_block_logo_list }}', ['block' => $block] + $block, true));
+}
+
+it('lists the items of the selected category in the requested order', function (): void {
+    seedLogoList();
+
+    // Render the block sorted by entry title, ascending
+    $html = renderLogoListBlock();
+
+    // Expect both items, Acme before Zeta
+    expect($html)->toContain('Acme Corp')->toContain('Zeta Corp')
+        ->and((int) strpos($html, 'Acme Corp'))->toBeLessThan((int) strpos($html, 'Zeta Corp'));
+});
+
+it('narrows the list to the selected label', function (): void {
+    seedLogoList();
+
+    // Render the block filtered to the one label, which only the Zeta item carries
+    $html = renderLogoListBlock(['logo_list_filter_label' => ['lbl-1'], 'logo_list_filter_label_logic' => 'any']);
+
+    // Expect the Zeta item alone
+    expect($html)->toContain('Zeta Corp')->not->toContain('Acme Corp');
+});
+
+it('renders nothing when the block is missing a required field', function (): void {
+    seedLogoList();
+
+    // Render the block without a heading, which the validity check requires
+    $html = renderLogoListBlock(['block_heading' => '']);
+
+    // Expect no items rendered
+    expect(trim($html))->toBe('');
+});
