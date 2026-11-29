@@ -35,3 +35,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Snapshotting the synced files into the template: every new add-on would begin with a stale copy that conflicts with its first sync pull request. Waiting for UAMS legal before declaring a license: the package cannot be listed without one.
 
 **Companion.** `UAMS-Web/uams-statamic#1606` and `UAMS-Web/uams-statamic#1608`.
+
+## 2026-11-29: The add-on takes the three collections' blueprints, the Logo List block and its scopes; asset and footer code stays in the site (UAMS-Web/aether-logo-list#5)
+
+**Decision.** `aether-logo-list` serves the blueprints of `logo_list_items`, `logos_item_categories` and `logos_item_labels`, the `uamsweb_block_logo_list` fieldset and its two views, the `logo_items_in_categories` and `logo_items_with_labels` scopes with the `EntryReferenceFilter` and `EntryReferenceIds` helpers they use, and the `FlattenLogoOrderValues` listener. It registers the block with `aether-page-builder` unless the page builder already registers that handle, so it works with the v0.1.0 page builder (which still ships the block) and takes the block over once the page builder drops its copy. `FooterLogoResolver`, `BrandLogoRasterizer`, `LogosBlueprintOptionLabels`, the `FooterLogo`, `GetSchemaLogoUrls` and `LogoRasterFallback` tags and `PruneLogoAssetMetadata` stay in the site. Every handle, route and collection definition is unchanged.
+
+**Why.** The moved files read or write only the three collections' entries. The files that stay serve the site's footer, schema output and logo assets (the `logos` and `logos_unrestricted` asset containers), which are not the collections' code and are read by code that stays in the site. The helper pair is copied rather than shared because `PeopleInGroups` in the site also uses it; one shared copy needs a place both add-ons can require, which is a separate change.
+
+**Rejected.** Moving the footer and schema logo code with the collections: it is read site-wide, and the add-on would then have to be installed for every site's footer to render. Registering the block unconditionally: the registry refuses a second fieldset for a handle, so the add-on would fail to boot against the page builder release that ships the block. Waiting for a page builder release before moving: it would hold this change on a release the owner cuts.
+
+**Companion.** `UAMS-Web/uams-statamic#1606`, `UAMS-Web/uams-statamic#1608` and `UAMS-Web/aether-page-builder#6`.
