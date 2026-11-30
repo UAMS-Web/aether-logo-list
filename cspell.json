@@ -14,7 +14,49 @@
         }
     ],
     "dictionaries": ["project-words"],
-    "overrides": [],
+    "overrides": [
+        // Each entry names the files that may use the words, and why. None of these is a spelling
+        // the prose could reword: each is a handle, a method or a token name.
+        {
+            // Handles and keys the host site and the Statamic blueprints fix: `uamsweb_` is the host's
+            // handle prefix, `shortdescr`/`longdescr` are field handles, `aligncenter`, `alignwide` and
+            // `alignfull` are width option keys, `removeformat` is a Bard button name.
+            "filename": [
+                "resources/**",
+                "tests/**",
+                "src/**",
+                "docs/**",
+                "README.md",
+                "rector.php"
+            ],
+            "words": ["aligncenter", "alignfull", "alignwide", "longdescr", "removeformat", "shortdescr", "uamsweb", "uamswp"]
+        },
+        {
+            // Names a test or the code under test cannot reword: Laravel's `whereJsonDoesntContain`,
+            // its `Arrayable` contract, the `widont` Antlers modifier, an order-value key `prio`,
+            // and `zbefore`, a handle chosen to sort before its neighbor.
+            "filename": ["src/**", "tests/**"],
+            "words": ["Arrayable", "doesnt", "prio", "widont", "zbefore"]
+        },
+        {
+            // `BrandLogoRasterizer` is a class name in the host site.
+            "filename": ["docs/DECISIONS.md"],
+            "words": ["Rasterizer"]
+        },
+        {
+            // The issue templates carry the shared wording of the writing-issues skill, which uses the
+            // journalism term "lede".
+            "filename": [".github/ISSUE_TEMPLATE/**"],
+            "words": ["Lede"]
+        },
+        {
+            // Copies of the shared guard scripts, kept byte-identical to the template, so their
+            // prose is not reworded here. `ENCAPSED`, `NULLSAFE` and `VARARG` are PHP token names,
+            // `nparatest` is a flag fragment.
+            "filename": ["scripts/**"],
+            "words": ["ENCAPSED", "fatals", "heredocs", "mitydigital", "narrowings", "nparatest", "NULLSAFE", "reroots", "sitemapamic", "ungated", "unparseable", "VARARG"]
+        }
+    ],
     // scripts/spell.mjs reads files with --dot so .github/ and .githooks/ are checked, which also makes
     // every other dot-path reachable. Each exclusion below is deliberate.
     // .claude/, .agents/ and .cursor/ hold the files the sync writes: their spelling is checked at

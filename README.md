@@ -10,7 +10,7 @@ A Statamic add-on (`uams-web/aether-logo-list`) for logo lists. It holds the log
 
 A host's `resources/views` is read before the add-on's views, so a host that still carries a copy of a view keeps using its copy.
 
-Footer logos, the schema logo tags, logo rasterizing and the logo asset blueprints and upload commands are site-wide asset code, not collection code, and stay in the site. `uamsweb_common_images`, `uamsweb_common_status`, `uamsweb_common`, `uamsweb_common_block_footer_link` and the other shared fieldsets the blueprints and the block import stay in the host under their own handles until the shared-fields add-on takes them (UAMS-Web/uams-statamic#1646). The add-on's tests use stub copies under `tests/Fixtures/host-fieldsets`.
+Footer logos, the schema logo tags, the conversion of logos to raster images and the logo asset blueprints and upload commands are site-wide asset code, not collection code, and stay in the site. `uamsweb_common_images`, `uamsweb_common_status`, `uamsweb_common`, `uamsweb_common_block_footer_link` and the other shared fieldsets the blueprints and the block import stay in the host under their own handles until the shared-fields add-on takes them (UAMS-Web/uams-statamic#1646). The add-on's tests use stub copies under `tests/Fixtures/host-fieldsets`.
 
 ## Requirements
 
