@@ -76,7 +76,7 @@ it('ORs selected ids under any logic', function (): void {
     );
 });
 
-it('resolves display logic from strings, Stringables, and junk', function (mixed $logic, string $expected): void {
+it('resolves display logic from strings, Stringable objects, and junk', function (mixed $logic, string $expected): void {
     expect(EntryReferenceFilter::logic($logic))->toBe($expected);
 })->with([
     'all string' => ['all', 'all'],
