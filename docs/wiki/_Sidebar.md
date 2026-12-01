@@ -7,7 +7,7 @@
 
 **Guides**
 
-- [Task guide](Task-guide.md)
+- [Filtering a logo list](Filtering-a-logo-list.md)
 
 **Troubleshooting**
 

@@ -1,17 +1,15 @@
-Replace this paragraph with what the add-on does and who it is for.
+Logo List is a Statamic add-on that gives every UAMS site one shared definition of a logo list: the collection of logo list items, the categories and labels that classify them, and the page builder block that shows a filtered, sorted list of them.
 
-This wiki holds the documentation: a walkthrough, task guides by role, the reference, and troubleshooting. The [README](https://github.com/UAMS-Web/aether-logo-list#readme) keeps an overview, the requirements and installation.
-
-The pages in this folder are skeletons, one per page shape the `github-wiki` skill describes. Copy each, fill it in, rename it for its subject, and keep Home, the sidebar and the footer listing the same pages under the same labels.
+This wiki holds the documentation: a walkthrough, a task guide, the reference, and troubleshooting. The [README](https://github.com/UAMS-Web/aether-logo-list#readme) keeps an overview, the requirements and installation.
 
 ## Getting started
 
 - [Installation (README)](https://github.com/UAMS-Web/aether-logo-list#installation): add the package to a Statamic install.
-- [Walkthrough](Walkthrough.md): a first use of the add-on, from nothing to a visible result.
+- [Walkthrough](Walkthrough.md): add a logo list to a page, from the first item to a visible list.
 
 ## Guides
 
-- [Task guide](Task-guide.md): one task, the steps, and the reference it used.
+- [Filtering a logo list](Filtering-a-logo-list.md): show only the items in some categories, and narrow them by label.
 
 ## Troubleshooting
 
@@ -19,7 +17,7 @@ The pages in this folder are skeletons, one per page shape the `github-wiki` ski
 
 ## Reference
 
-- [Reference](Reference.md): every setting, tag, command or permission of one area.
+- [Reference](Reference.md): the collections, the block's settings, the query scopes and the sortable order values.
 
 ## Project
 

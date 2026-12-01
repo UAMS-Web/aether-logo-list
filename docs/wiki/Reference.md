@@ -1,16 +1,71 @@
-Written against v1.4.0.
+Written against v0.1.0.
 
-<What this area is for.>
+What the add-on provides: three collections, the Logo List block, two query scopes and a listener that makes order values sortable.
 
-| Key | Values | Default | Effect |
+## Collections
+
+The add-on serves the blueprints of three collections under the handles the sites already use. Collection definitions, routes and entries stay in the host's content. A blueprint copy in the host, or a Control Panel edit, wins over the add-on's.
+
+| Collection | Blueprint | Holds |
+| --- | --- | --- |
+| `logo_list_items` | `logo_list_item` | One organization: name, logo, link, short and long description, categories, labels and order values. |
+| `logos_item_categories` | `logos_item_category` | A category an item is filed under. |
+| `logos_item_labels` | `logos_item_label` | A label an item can carry. |
+
+## The Logo List block
+
+The block is `uamsweb_block_logo_list`, in the page builder's Interactive group. Its settings:
+
+| Setting | Values | Default | Effect |
 | --- | --- | --- | --- |
-| `some_key` | `value`, `other` | `value` | <What it does.> |
+| Categories to Display | category entries | none | Restricts the list to items filed under them. Required. |
+| Display Logic for Categories | `any`, `all`, `not` | `any` | How several categories combine. |
+| Organizations Labels | label entries | none | Narrows the list to items carrying them. |
+| Display Logic for Organization Labels | `any`, `all`, `not` | `any` | How several labels combine. |
+| Featured list | on, off | off | Limits the list to three items and enlarges the logos. |
+| List Layout | grid, vertical list | grid | The shape of the list. |
+| Grid Width | standard, wide, full | full | The width of the block. |
+| Always Display Organization Titles? | on, off | off | Shows each organization's name. |
+| Display Organization Labels? | on, off | off | Shows each item's labels. |
+| Display Short Descriptions? | on, off | off | Shows each item's short description. |
+| Enable Links to Organizations? | on, off | off | Links each logo to its organization. |
+| Open Links in New Window? | on, off | on | Opens those links in a new window. |
+| Sort Options | a group of sort options | name, ascending | See [Sorting](#sorting). |
+| Maximum Number of Items | a number | no limit | Caps the list. |
 
-## Example
+The block also takes a heading, an optional description and a background color, as every page builder block does.
 
-```php
-// config/aether-logo-list.php
-return [
-    'some_key' => 'value',
-];
+## Sorting
+
+Each sort option has a **Sort By** and, except for random, a **Sort Order** (`asc` or `desc`).
+
+| Sort By | Orders by |
+| --- | --- |
+| `logo_title` | The organization's name. The default. |
+| `title` | The entry title. |
+| `order_values` | An order value, named by **Order Key**. |
+| `random` | No order; each page load can differ. |
+
+An item's **Order Key and Value** field holds key and value pairs. On save, the add-on copies each pair to a field named `order_value__<key>`, which the block sorts on, and removes a copy whose pair was deleted or renamed. Entries of other collections are not touched.
+
+## Query scopes
+
+The block's `collection` tag chains two scopes. Both read the Antlers parameters named here and apply no filter when the selection is empty.
+
+| Scope | Parameters | Filters on |
+| --- | --- | --- |
+| `logo_items_in_categories` | `categories`, `logic` | The item's `logos_item_categories` field. |
+| `logo_items_with_labels` | `labels`, `label_logic` | The item's `logos_item_labels` field. |
+
+```antlers
+{{ collection:logo_list_items
+    query_scope="logo_items_in_categories|logo_items_with_labels"
+    :categories="categories" :logic="logic"
+    :labels="labels" :label_logic="label_logic" }}
 ```
+
+Pass the selections as raw ids (`{{ $ids = field | raw }}`). An augmented field is refused with an error; see [Troubleshooting](Troubleshooting.md#an-entries-reference-parameter-arrived-augmented).
+
+## Configuration
+
+The config file, published with `php artisan vendor:publish --tag=aether-logo-list-config`, has no settings in v0.1.0.
