@@ -34,7 +34,7 @@
     },
     "extra": {
         "statamic": {
-            "name": "Logo List",
+            "name": "Aether Logo Lists",
             "description": "Logo list items, categories and labels."
         },
         "laravel": {
