@@ -1,4 +1,4 @@
-# Logo List
+# Aether Logo Lists
 
 A Statamic add-on (`uams-web/aether-logo-list`) for logo lists. It holds the logo list items collection and the two collections that classify them, categories and labels, so every UAMS site that shows a logo list shares one definition.
 
