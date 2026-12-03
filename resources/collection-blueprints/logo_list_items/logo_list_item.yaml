@@ -25,7 +25,7 @@ tabs:
               instructions: 'Use the full name of the organization. Avoid using acronyms unless that is the official name of the organization.'
           -
             handle: logo_image
-            field: uamsweb_common_images.logo
+            field: aether-shared::uamsweb_common_images.logo
             config:
               container: logos_unrestricted
               display: 'Logo of Organization'
@@ -115,7 +115,7 @@ tabs:
               localizable: false
           -
             handle: logo_longdescr
-            field: uamsweb_common.article
+            field: aether-shared::uamsweb_common.article
             config:
               display: 'Long Description'
               instructions: 'Describe either the organization or the relationship with the organization. This will be displayed when the layout is set to <code>Vertical List</code>.'

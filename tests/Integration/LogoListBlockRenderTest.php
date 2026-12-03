@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\View;
+use Statamic\Assets\AssetContainer;
 use Statamic\Facades\Antlers;
 use Statamic\Facades\Collection;
 use Statamic\Facades\Entry;
@@ -41,6 +42,12 @@ function saveLogoEntry(string $collection, string $id, string $slug, array $data
  */
 function seedLogoList(): void
 {
+    // Make the host's logo asset container findable: the item blueprint's logo field, read from aether-shared, names it
+    $container = new AssetContainer;
+    $container->handle('logos_unrestricted');
+    $container->disk('local');
+    $container->save();
+
     // Make the three collections findable
     foreach (['logo_list_items', 'logos_item_categories', 'logos_item_labels'] as $handle) {
         Collection::make($handle)->save();

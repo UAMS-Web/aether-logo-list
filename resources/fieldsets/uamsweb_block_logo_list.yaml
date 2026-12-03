@@ -80,7 +80,7 @@ fields:
         - sometimes
   -
     handle: logo_list_featured
-    field: uamsweb_common.true_false
+    field: aether-shared::uamsweb_common.true_false
     config:
       display: 'Should this list be featured more prominently than other lists on the page?'
       instructions: "Note that enabling this setting will limit this block's list to three items. Don't enable this option if this is the only logo list block on the page."
@@ -126,7 +126,7 @@ fields:
         logo_list_layout: 'equals grid'
   -
     handle: logo_list_titles
-    field: uamsweb_common.true_false
+    field: aether-shared::uamsweb_common.true_false
     config:
       display: 'Always Display Organization Titles?'
       default: false
@@ -137,7 +137,7 @@ fields:
         - sometimes
   -
     handle: logo_list_labels
-    field: uamsweb_common.true_false
+    field: aether-shared::uamsweb_common.true_false
     config:
       display: 'Display Organization Labels?'
       default: false
@@ -145,7 +145,7 @@ fields:
         - required
   -
     handle: logo_list_shortdescr
-    field: uamsweb_common.true_false
+    field: aether-shared::uamsweb_common.true_false
     config:
       display: 'Display Short Descriptions?'
       default: false
@@ -156,7 +156,7 @@ fields:
         - sometimes
   -
     handle: logo_list_links
-    field: uamsweb_common.true_false
+    field: aether-shared::uamsweb_common.true_false
     config:
       display: 'Enable Links to Organizations?'
       default: false
@@ -165,7 +165,7 @@ fields:
         - sometimes
   -
     handle: logo_list_links_target
-    field: uamsweb_common.true_false
+    field: aether-shared::uamsweb_common.true_false
     config:
       display: 'Open Links in New Window?'
       default: true
@@ -271,7 +271,7 @@ fields:
         - required
   -
     handle: more_heading
-    field: uamsweb_common_block_footer_link.more_heading
+    field: aether-shared::uamsweb_common_block_footer_link.more_heading
     config:
       validate:
         - required
@@ -280,7 +280,7 @@ fields:
         more_query: 'equals true'
   -
     handle: more_button_text
-    field: uamsweb_common_block_footer_link.more_button_text
+    field: aether-shared::uamsweb_common_block_footer_link.more_button_text
     config:
       validate:
         - required
@@ -289,7 +289,7 @@ fields:
         more_query: 'equals true'
   -
     handle: more_button_url
-    field: uamsweb_common_block_footer_link.more_button_url
+    field: aether-shared::uamsweb_common_block_footer_link.more_button_url
     config:
       validate:
         - required
@@ -298,7 +298,7 @@ fields:
         more_query: 'equals true'
   -
     handle: more_button_target
-    field: uamsweb_common_block_footer_link.more_button_target
+    field: aether-shared::uamsweb_common_block_footer_link.more_button_target
     config:
       validate:
         - required
@@ -307,7 +307,7 @@ fields:
         more_query: 'equals true'
   -
     handle: more_button_link_description
-    field: uamsweb_common_block_footer_link.more_button_link_description
+    field: aether-shared::uamsweb_common_block_footer_link.more_button_link_description
     config:
       if:
         more_query: 'equals true'
