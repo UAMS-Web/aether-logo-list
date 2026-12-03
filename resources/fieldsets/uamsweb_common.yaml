@@ -1,0 +1,20 @@
+title: 'UAMSWeb Common Reusable Fields, Logo List'
+fields:
+  -
+    handle: taxonomy_query_modifiers
+    field:
+      type: radio
+      display: 'Taxonomy Query Modifiers'
+      instructions: 'Indicate how the selection of multiple taxonomy terms will affect which entries are fetched.'
+      options:
+        -
+          key: any
+          value: 'Any — Fetch all entries that have any of one or more of the selected taxonomy terms.'
+        -
+          key: not
+          value: "Not — Fetch all entries that don't have one or more of the selected taxonomy terms."
+        -
+          key: all
+          value: 'All — Fetch all entries that contain each of one or more of the selected taxonomy terms.'
+      default: any
+      localizable: false
