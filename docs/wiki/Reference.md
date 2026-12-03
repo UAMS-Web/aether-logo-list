@@ -1,4 +1,4 @@
-Written against v0.1.1.
+Written against v0.2.0.
 
 What the add-on provides: three collections, the Logo List block, two query scopes and a listener that makes order values sortable.
 
@@ -68,4 +68,4 @@ Pass the selections as raw ids (`{{ $ids = field | raw }}`). An augmented field 
 
 ## Configuration
 
-The config file, published with `php artisan vendor:publish --tag=aether-logo-list-config`, has no settings in v0.1.1.
+The config file, published with `php artisan vendor:publish --tag=aether-logo-list-config`, has no settings in v0.2.0.
