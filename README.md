@@ -10,13 +10,13 @@ A Statamic add-on (`uams-web/aether-logo-list`) for logo lists. It holds the log
 
 A host's `resources/views` is read before the add-on's views, so a host that still carries a copy of a view keeps using its copy.
 
-Footer logos, the schema logo tags, the conversion of logos to raster images and the logo asset blueprints and upload commands are site-wide asset code, not collection code, and stay in the site. `uamsweb_common_images`, `uamsweb_common_status`, `uamsweb_common`, `uamsweb_common_block_footer_link` and the other shared fieldsets the blueprints and the block import stay in the host under their own handles until the shared-fields add-on takes them (UAMS-Web/uams-statamic#1646). The add-on's tests use stub copies under `tests/Fixtures/host-fieldsets`.
+Footer logos, the schema logo tags, the conversion of logos to raster images and the logo asset blueprints and upload commands are site-wide asset code, not collection code, and stay in the site. `uamsweb_common_status` stays in the host under its own handle. The shared fields the blueprints and the block use (`uamsweb_common`, `uamsweb_common_images` and `uamsweb_common_block_footer_link`) are read from [`aether-shared`](https://github.com/UAMS-Web/aether-shared) as `aether-shared::<fieldset>.<handle>` (UAMS-Web/uams-statamic#1646). The add-on's tests use a stub copy of the host's `uamsweb_common_status` under `tests/Fixtures/host-fieldsets`.
 
 ## Requirements
 
 PHP 8.4 or later and Statamic 6.35 or later, matching `composer.json`. `tests/Unit/ReadmeTest.php` fails when these drift from it.
 
-The add-on also requires [`uams-web/aether-page-builder`](https://github.com/UAMS-Web/aether-page-builder) and [`uams-web/aether-fieldtypes`](https://github.com/UAMS-Web/aether-fieldtypes). A host serves the collections' blueprints from the add-on only with the `statamic/cms` patch in [`uams-web/patches-statamic-cms`](https://github.com/UAMS-Web/patches-statamic-cms) (UAMS-Web/patches-statamic-cms#6) until the upstream fix (statamic/cms#15881) ships.
+The add-on also requires [`uams-web/aether-page-builder`](https://github.com/UAMS-Web/aether-page-builder), [`uams-web/aether-fieldtypes`](https://github.com/UAMS-Web/aether-fieldtypes) and [`uams-web/aether-shared`](https://github.com/UAMS-Web/aether-shared). A host serves the collections' blueprints from the add-on only with the `statamic/cms` patch in [`uams-web/patches-statamic-cms`](https://github.com/UAMS-Web/patches-statamic-cms) (UAMS-Web/patches-statamic-cms#6) until the upstream fix (statamic/cms#15881) ships.
 
 ## Installation
 

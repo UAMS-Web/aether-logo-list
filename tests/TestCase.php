@@ -9,6 +9,7 @@ use Statamic\Facades\Fieldset;
 use Statamic\Testing\AddonTestCase;
 use UAMSWeb\Aether\LogoList\ServiceProvider;
 use UAMSWeb\Aether\PageBuilder\ServiceProvider as PageBuilderServiceProvider;
+use UAMSWeb\Aether\Shared\ServiceProvider as SharedServiceProvider;
 
 /**
  * Base class for the Integration suite: boots a minimal Statamic through
@@ -63,6 +64,9 @@ abstract class TestCase extends AddonTestCase
         // Boot first, then give the fieldset repository the stubs
         parent::setUp();
         Fieldset::setDirectory(__DIR__.'/Fixtures/host-fieldsets');
+
+        // Serve the shared fieldsets under their namespace, as a host that installs aether-shared does
+        Fieldset::addNamespace('aether-shared', \dirname((string) new \ReflectionClass(SharedServiceProvider::class)->getFileName(), 2).'/resources/fieldsets');
     }
 
     /**

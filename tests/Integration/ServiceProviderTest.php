@@ -81,6 +81,36 @@ it('serves the taxonomy query modifiers field from this add-on, and the block fi
         ->and($references)->toBe(['aether-logo-list::uamsweb_common.taxonomy_query_modifiers', 'aether-logo-list::uamsweb_common.taxonomy_query_modifiers']);
 });
 
+it('reads each shared page-builder field from aether-shared, and every such reference resolves to a field with a type', function (): void {
+    // Collect every field reference the block fieldset and the item blueprint make
+    $sources = [
+        \dirname(__DIR__, 2).'/resources/fieldsets/uamsweb_block_logo_list.yaml',
+        \dirname(__DIR__, 2).'/resources/collection-blueprints/logo_list_items/logo_list_item.yaml',
+    ];
+    $references = [];
+    foreach ($sources as $path) {
+        preg_match_all('/^\s*(?:-\s*)?field:\s*[\'"]?(aether-shared::[a-z_]+\.[a-z_]+)[\'"]?\s*$/m', (string) file_get_contents($path), $matches);
+        array_push($references, ...$matches[1]);
+    }
+    $references = array_values(array_unique($references));
+    $unprefixed = array_filter($sources, static fn (string $path): bool => preg_match('/^\s*(?:-\s*)?field:\s*[\'"]?uamsweb_(?:common|common_images|common_block_footer_link)\./m', (string) file_get_contents($path)) === 1);
+
+    // Resolve each one from the aether-shared namespace
+    $types = [];
+    foreach ($references as $reference) {
+        [$fieldsetHandle, $fieldHandle] = explode('.', $reference);
+        $type = Fieldset::find($fieldsetHandle)?->field($fieldHandle)?->type();
+        $types[$reference] = \is_string($type) ? $type : null;
+    }
+
+    // Expect the eight shared fields, none left unprefixed, and a type on each
+    expect($references)->toHaveCount(8)
+        ->and($unprefixed)->toBe([])
+        ->and($types['aether-shared::uamsweb_common.true_false'])->toBe('true_false')
+        ->and($types['aether-shared::uamsweb_common.article'])->toBe('bard')
+        ->and(array_filter($types, static fn (?string $type): bool => $type === null || $type === ''))->toBe([]);
+});
+
 it('serves the block view and its item view under the names the templates call', function (): void {
     // Expect each view to resolve from this add-on's directory
     expect(app('view')->getFinder()->find('page_builder._uamsweb_block_logo_list'))->not->toBeEmpty()
