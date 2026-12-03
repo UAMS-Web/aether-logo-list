@@ -45,9 +45,6 @@ fields:
 - handle: icon_class
   field:
     type: text
-- handle: taxonomy_query_modifiers
-  field:
-    type: text
 - handle: year
   field:
     type: text

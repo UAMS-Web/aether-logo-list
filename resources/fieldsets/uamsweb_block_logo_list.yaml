@@ -47,7 +47,7 @@ fields:
         - required
   -
     handle: logo_list_filter_category_logic
-    field: uamsweb_common.taxonomy_query_modifiers
+    field: aether-logo-list::uamsweb_common.taxonomy_query_modifiers
     config:
       display: 'Display Logic for Categories'
       instructions: 'Indicate how the selection of multiple categories will affect which items are displayed.'
@@ -69,7 +69,7 @@ fields:
       localizable: false
   -
     handle: logo_list_filter_label_logic
-    field: uamsweb_common.taxonomy_query_modifiers
+    field: aether-logo-list::uamsweb_common.taxonomy_query_modifiers
     config:
       display: 'Display Logic for Organization Labels'
       instructions: 'Indicate how the selection of multiple organization labels will affect which items are displayed.'

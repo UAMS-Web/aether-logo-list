@@ -61,6 +61,26 @@ it('serves the block fieldset under its own namespace, with the page builder fie
         ->and($source['fields'][0]['field'])->toBe('aether-page-builder::uamsweb_common_block.block_heading');
 });
 
+it('serves the taxonomy query modifiers field from this add-on, and the block fieldset reads it from there', function (): void {
+    // Find the add-on's shared fieldset and read both fieldsets' sources
+    $fieldset = Fieldset::find('aether-logo-list::uamsweb_common');
+    /** @var array{fields: list<array{handle: string, field: array{default: string, options: list<array{key: string}>}}>} $common */
+    $common = Yaml::parseFile(\dirname(__DIR__, 2).'/resources/fieldsets/uamsweb_common.yaml');
+    /** @var array{fields: list<array{field: string|array<string, mixed>}>} $source */
+    $source = Yaml::parseFile(\dirname(__DIR__, 2).'/resources/fieldsets/uamsweb_block_logo_list.yaml');
+    $references = array_values(array_filter(
+        array_column($source['fields'], 'field'),
+        static fn (string|array $field): bool => \is_string($field) && str_ends_with($field, '.taxonomy_query_modifiers'),
+    ));
+
+    // Expect the field under its unchanged handle with the three options, and both category and label logic reading it here
+    expect($fieldset?->field('taxonomy_query_modifiers'))->not->toBeNull()
+        ->and($common['fields'][0]['handle'])->toBe('taxonomy_query_modifiers')
+        ->and($common['fields'][0]['field']['default'])->toBe('any')
+        ->and(array_column($common['fields'][0]['field']['options'], 'key'))->toBe(['any', 'not', 'all'])
+        ->and($references)->toBe(['aether-logo-list::uamsweb_common.taxonomy_query_modifiers', 'aether-logo-list::uamsweb_common.taxonomy_query_modifiers']);
+});
+
 it('serves the block view and its item view under the names the templates call', function (): void {
     // Expect each view to resolve from this add-on's directory
     expect(app('view')->getFinder()->find('page_builder._uamsweb_block_logo_list'))->not->toBeEmpty()
