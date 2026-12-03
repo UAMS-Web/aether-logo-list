@@ -1,18 +1,6 @@
 {
-    "_hash": "a899cf2e63a66a47890df6be85447bd46dde15674a08ebd5f95d7a67b3632d7e",
+    "_hash": "2f67debdfda5c7682b2f6119e2dcda1d8300065ed03ede09d876a905401d40ca",
     "patches": {
-        "orchestra/testbench-core": [
-            {
-                "package": "orchestra/testbench-core",
-                "description": "Give each parallel test worker its own service manifest (temporary; see UAMS-Web/patches-orchestra-testbench-core#1)",
-                "url": "vendor/uams-web/patches-orchestra-testbench-core/patches/testbench-parallel-services-manifest.patch",
-                "sha256": "8ebdb49bf31fa48b5a9e0b815d2133ab5d7a8155f1b22df340cf8207cef9c6f1",
-                "depth": 1,
-                "extra": {
-                    "provenance": "patches-file:patches.json"
-                }
-            }
-        ],
         "pestphp/pest-plugin-mutate": [
             {
                 "package": "pestphp/pest-plugin-mutate",
