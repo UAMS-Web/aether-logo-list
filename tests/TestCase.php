@@ -55,17 +55,13 @@ abstract class TestCase extends AddonTestCase
     }
 
     /**
-     * Point the host fieldset directory at the stub copies of the fieldsets the blueprints and the block
-     * import by their unprefixed handles, which the host application owns.
+     * Serve the shared fieldsets under their namespace, as a host that installs aether-shared does.
      */
     #[\Override]
     protected function setUp(): void
     {
-        // Boot first, then give the fieldset repository the stubs
+        // Boot first, then serve the shared fieldsets under their namespace
         parent::setUp();
-        Fieldset::setDirectory(__DIR__.'/Fixtures/host-fieldsets');
-
-        // Serve the shared fieldsets under their namespace, as a host that installs aether-shared does
         Fieldset::addNamespace('aether-shared', \dirname((string) new \ReflectionClass(SharedServiceProvider::class)->getFileName(), 2).'/resources/fieldsets');
     }
 
