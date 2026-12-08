@@ -1,5 +1,3 @@
-Written against v0.2.1.
-
 A page needs a list of only some of the logo list items: for example every partner except the ones also labeled `Archived`. The block's category and label selections, each with a display logic, express that.
 
 ## Steps
