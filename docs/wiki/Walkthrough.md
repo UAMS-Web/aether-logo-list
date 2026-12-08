@@ -1,5 +1,3 @@
-Written against v0.2.1.
-
 By the end of this page you will have a logo list on a page: one category, one item filed under it, and the Logo List block showing that item.
 
 It assumes the add-on is installed (see [Installation (README)](https://github.com/UAMS-Web/aether-logo-list#installation)) in a Statamic site that also runs the [page builder](https://github.com/UAMS-Web/aether-page-builder), and that you can sign in to the Control Panel.

@@ -1,5 +1,3 @@
-Written against v0.2.1.
-
 What the add-on provides: three collections, the Logo List block, two query scopes and a listener that makes order values sortable.
 
 ## Collections
