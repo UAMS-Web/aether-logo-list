@@ -1,4 +1,4 @@
-Written against v0.2.0.
+Written against v0.2.1.
 
 By the end of this page you will have a logo list on a page: one category, one item filed under it, and the Logo List block showing that item.
 
