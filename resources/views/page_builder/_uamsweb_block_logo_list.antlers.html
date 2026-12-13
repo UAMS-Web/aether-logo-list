@@ -245,6 +245,9 @@
 							:logic="logo_list_filter_category_logic"
 							:labels="$logo_list_label_ids"
 							:label_logic="logo_list_filter_label_logic"
+							{{# Left out for every reader: a page can be statically cached, so a
+								list rendered for an editor would otherwise be served to everyone. #}}
+							editors_only:not="true"
 						}}
 							{{ partial:page_builder/uamsweb_block_logo_list_item }}
 						{{ /collection }}

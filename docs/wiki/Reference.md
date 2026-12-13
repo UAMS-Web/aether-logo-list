@@ -46,6 +46,8 @@ Each sort option has a **Sort By** and, except for random, a **Sort Order** (`as
 
 An item's **Order Key and Value** field holds key and value pairs. On save, the add-on copies each pair to a field named `order_value__<key>`, which the block sorts on, and removes a copy whose pair was deleted or renamed. Entries of other collections are not touched.
 
+The block leaves out every item with **Editors Only** on, for every reader, signed in or not, because a page can be statically cached. A query of your own over `logo_list_items` has to filter `editors_only` itself.
+
 ## Query scopes
 
 The block's `collection` tag chains two scopes. Both read the Antlers parameters named here and apply no filter when the selection is empty.

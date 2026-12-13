@@ -123,6 +123,31 @@ it('narrows the list to the selected label', function (): void {
     expect($html)->toContain('Zeta Corp')->not->toContain('Acme Corp');
 });
 
+it('leaves an Editors Only item out of the list', function (): void {
+    seedLogoList();
+
+    // Add one item with the switch on and one with it off; the two seeded items never had it set
+    saveLogoEntry('logo_list_items', 'item-3', 'hidden', [
+        'title' => 'Hidden entry',
+        'logo_title' => 'Hidden Corp',
+        'logos_item_categories' => ['cat-1'],
+        'editors_only' => true,
+    ]);
+    saveLogoEntry('logo_list_items', 'item-4', 'shown', [
+        'title' => 'Shown entry',
+        'logo_title' => 'Shown Corp',
+        'logos_item_categories' => ['cat-1'],
+        'editors_only' => false,
+    ]);
+
+    // Render the block as a signed-out visitor
+    $html = renderLogoListBlock();
+
+    // Expect every item but the Editors Only one
+    expect($html)->toContain('Acme Corp')->toContain('Zeta Corp')->toContain('Shown Corp')
+        ->not->toContain('Hidden Corp');
+});
+
 it('renders nothing when the block is missing a required field', function (): void {
     seedLogoList();
 
