@@ -111,6 +111,19 @@ it('reads each shared field from aether-shared, and every such reference resolve
         ->and(array_filter($types, static fn (?string $type): bool => $type === null || $type === ''))->toBe([]);
 });
 
+it('offers the Editors Only switch and the publish date in place of the removed status fields', function (): void {
+    // Read the sidebar fields of the item blueprint
+    /** @var array{tabs: array{sidebar: array{sections: list<array{fields: list<array{handle: string, field: string|array<string, mixed>}>}>}}} $blueprint */
+    $blueprint = Yaml::parseFile(\dirname(__DIR__, 2).'/resources/collection-blueprints/logo_list_items/logo_list_item.yaml');
+    $fields = array_column($blueprint['tabs']['sidebar']['sections'][0]['fields'], 'field', 'handle');
+
+    // Expect both fields to be read from the shared status fieldset, and neither removed handle to remain
+    expect($fields['editors_only'] ?? null)->toBe('aether-shared::uamsweb_common_status.editors_only')
+        ->and($fields['date'] ?? null)->toBe('aether-shared::uamsweb_common_status.date')
+        ->and($fields)->not->toHaveKey('status_and_visibility')
+        ->and($fields)->not->toContain('aether-shared::uamsweb_common_status.date_scheduled');
+});
+
 it('serves the block view and its item view under the names the templates call', function (): void {
     // Expect each view to resolve from this add-on's directory
     expect(app('view')->getFinder()->find('page_builder._uamsweb_block_logo_list'))->not->toBeEmpty()
