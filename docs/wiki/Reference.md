@@ -66,4 +66,4 @@ Pass the selections as raw ids (`{{ $ids = field | raw }}`). An augmented field 
 
 ## Configuration
 
-The config file, published with `php artisan vendor:publish --tag=aether-logo-list-config`, has no settings in v0.2.1.
+The config file, published with `php artisan vendor:publish --tag=aether-logo-list-config`, has no settings.
