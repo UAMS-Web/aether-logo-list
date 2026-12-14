@@ -55,3 +55,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Keeping `^6.35` and having that job install without the patch package. Keeping both and renaming the job to say what it tests.
 
 **Companion.** `UAMS-Web/aether-logo-list#95` and `UAMS-Web/aether-logo-list#100`.
+
+## 2026-12-14: The add-on always registers the Logo List block, and requires page builder 0.2 (UAMS-Web/aether-logo-list#93)
+
+**Decision.** `composer.json` requires `uams-web/aether-page-builder` `>=0.2 <1.0`, and the add-on registers `uamsweb_block_logo_list` without first reading the page builder's list of the blocks it ships. This replaces the conditional registration recorded on 2026-11-29.
+
+**Why.** `v0.2.0` is the first page builder release that does not ship the block. With no newer release naming it, the path to the list could be wrong without any test failing, which the weekly mutation pass reported as five untested mutants.
+
+**Rejected.** Keeping the guard and testing it against a list that names the block: it keeps support for `v0.1.x`, which the floor now excludes.
+
+**Companion.** `UAMS-Web/aether-logo-list#93`.

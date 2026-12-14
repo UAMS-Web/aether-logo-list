@@ -6,7 +6,6 @@ namespace UAMSWeb\Aether\LogoList;
 
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\Facades\View;
-use ReflectionClass;
 use Statamic\Facades\Blueprint;
 use Statamic\Providers\AddonServiceProvider;
 use UAMSWeb\Aether\PageBuilder\BlockRegistry;
@@ -86,9 +85,7 @@ class ServiceProvider extends AddonServiceProvider
         // a host that still carries a copy keeps its copy
         View::addLocation(__DIR__.'/../resources/views');
 
-        // Offer the block in the page builder. Against a page builder that still ships the block the call
-        // registers nothing, so no test can see it missing; the registration itself is tested directly.
-        // @pest-mutate-ignore: RemoveMethodCall
+        // Offer the block in the page builder
         self::registerWithPageBuilder($this->app->make(BlockRegistry::class));
     }
 
@@ -114,25 +111,13 @@ class ServiceProvider extends AddonServiceProvider
     /**
      * Register the block on the page builder's registry.
      *
-     * A page builder release that still ships this block registers the handle with its
-     * own copy of the fieldset, and the registry refuses a second fieldset for a handle.
-     * Which add-on boots first depends on the order Composer lists them, and this add-on
-     * sorts before the page builder, so the registry cannot be asked whether the page
-     * builder has registered the handle yet. The page builder's shipped list is read
-     * instead: while it names the block, the block is left to the page builder, which
-     * renders the same output, and this add-on takes it over from the first page builder
-     * release whose list no longer names it.
+     * The page builder releases `composer.json` allows do not ship this block, so the
+     * handle is this add-on's to register.
      *
      * @param  BlockRegistry  $registry  The registry the page builder binds.
-     * @param  string|null  $shippedBlocksFile  The page builder's list of the blocks it ships; its own file by default.
      */
-    public static function registerWithPageBuilder(BlockRegistry $registry, ?string $shippedBlocksFile = null): void
+    public static function registerWithPageBuilder(BlockRegistry $registry): void
     {
-        // Leave the block to the page builder while the page builder still ships it
-        if (self::pageBuilderShips(self::BLOCK, $shippedBlocksFile)) {
-            return;
-        }
-
         // The Logo List block, in the page builder's Interactive group (the registry's default group)
         $registry->registerBlock(self::BLOCK, 'aether-logo-list::'.self::BLOCK, [
             'display' => 'Logo List',
@@ -140,27 +125,5 @@ class ServiceProvider extends AddonServiceProvider
             'icon' => 'dashboard-layout',
             'order' => 90,
         ]);
-    }
-
-    /**
-     * Whether the page builder's shipped list of blocks names a handle.
-     *
-     * @param  string  $handle  The block handle.
-     * @param  string|null  $file  The list to read; the page builder's own `resources/registry/blocks.json` by default.
-     * @return bool True when the list names the handle. A list that cannot be read names nothing.
-     */
-    private static function pageBuilderShips(string $handle, ?string $file): bool
-    {
-        // Find the page builder's list next to its registry class. A class loaded from a file always has a
-        // file name, so the string cast guards only the type.
-        // @pest-mutate-ignore: RemoveStringCast
-        $file ??= \dirname((string) new ReflectionClass(BlockRegistry::class)->getFileName(), 2).'/resources/registry/blocks.json';
-
-        // Read the handles it names, treating an absent or unreadable list as naming none.
-        // A file that is_file() found cannot fail to read here, so the string cast guards only the types.
-        // @pest-mutate-ignore: RemoveStringCast
-        $shipped = is_file($file) ? json_decode((string) file_get_contents($file), true) : null;
-
-        return \is_array($shipped) && \array_key_exists($handle, $shipped);
     }
 }

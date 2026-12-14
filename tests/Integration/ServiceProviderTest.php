@@ -151,23 +151,15 @@ it('discovers the order-values listener and runs it when an item is saved', func
     expect($entry->get('order_value__prio'))->toBe('3');
 });
 
-/**
- * Write a page builder block list to a scratch file and return its path.
- *
- * @param  string  $json  The file's content.
- */
-function logoListShippedBlocksFile(string $json): string
-{
-    $path = sys_get_temp_dir().'/logo-list-blocks-'.uniqid('', true).'.json';
-    file_put_contents($path, $json);
+it('registers the block on the page builder registry when the application boots', function (): void {
+    // Expect the booted add-on to have registered the block on the registry the page builder binds
+    expect(app(BlockRegistry::class)->handles(BlockRegistry::BLOCK))->toContain('uamsweb_block_logo_list');
+});
 
-    return $path;
-}
-
-it('registers the block with the page builder in its Interactive group once the page builder no longer ships it', function (): void {
-    // Register on a fresh registry, against a page builder list that does not name the block
+it('registers the block with the page builder in its Interactive group', function (): void {
+    // Register on a fresh registry
     $registry = new BlockRegistry;
-    ServiceProvider::registerWithPageBuilder($registry, logoListShippedBlocksFile('{"uamsweb_block_map": {}}'));
+    ServiceProvider::registerWithPageBuilder($registry);
 
     /** @var array<string, array{sets: array<string, array<string, mixed>>}> $groups */
     $groups = $registry->grouped(BlockRegistry::BLOCK);
@@ -185,64 +177,10 @@ it('lists the block at order 90 among its group', function (): void {
     $registry = new BlockRegistry;
     $registry->registerBlock('zbefore', 'x::zbefore', ['group' => 'interactive', 'order' => 89]);
     $registry->registerBlock('after', 'x::after', ['group' => 'interactive', 'order' => 91]);
-    ServiceProvider::registerWithPageBuilder($registry, logoListShippedBlocksFile('{}'));
+    ServiceProvider::registerWithPageBuilder($registry);
 
     // Expect the block between them
     /** @var array<string, array{sets: array<string, mixed>}> $groups */
     $groups = $registry->grouped(BlockRegistry::BLOCK);
     expect(array_keys($groups['interactive']['sets']))->toBe(['zbefore', 'uamsweb_block_logo_list', 'after']);
-});
-
-it('reads the page builder list it ships by default, which names the block while v0.1.0 serves it', function (): void {
-    // Register with no list given, so the page builder's own file is read
-    $registry = new BlockRegistry;
-    ServiceProvider::registerWithPageBuilder($registry);
-
-    // Expect nothing registered while that file names the block
-    $shipped = (string) file_get_contents(\dirname((string) new ReflectionClass(BlockRegistry::class)->getFileName(), 2).'/resources/registry/blocks.json');
-    expect($registry->handles(BlockRegistry::BLOCK))->toBe(str_contains($shipped, '"uamsweb_block_logo_list"') ? [] : ['uamsweb_block_logo_list']);
-});
-
-it('treats a list file that does not exist as naming no block', function (): void {
-    // Register against a path with no file
-    $registry = new BlockRegistry;
-    ServiceProvider::registerWithPageBuilder($registry, sys_get_temp_dir().'/logo-list-no-such-file.json');
-
-    // Expect the block registered
-    expect($registry->handles(BlockRegistry::BLOCK))->toBe(['uamsweb_block_logo_list']);
-});
-
-it('leaves the block to the page builder while the page builder still ships it', function (): void {
-    // Register against a list that names the block, whichever add-on boots first
-    $registry = new BlockRegistry;
-    ServiceProvider::registerWithPageBuilder($registry, logoListShippedBlocksFile('{"uamsweb_block_logo_list": {}}'));
-
-    // Expect nothing registered, so the page builder's own registration cannot be refused
-    expect($registry->handles(BlockRegistry::BLOCK))->toBe([]);
-});
-
-it('treats a missing or unreadable page builder list as naming no block', function (string $contents): void {
-    // Register against a list that is not a JSON object
-    $registry = new BlockRegistry;
-    ServiceProvider::registerWithPageBuilder($registry, logoListShippedBlocksFile($contents));
-
-    // Expect the block registered
-    expect($registry->handles(BlockRegistry::BLOCK))->toBe(['uamsweb_block_logo_list']);
-})->with(['not json' => ['not json'], 'a scalar' => ['5']]);
-
-it('finds the page builder list it reads by default', function (): void {
-    // Expect the page builder's own list next to its registry class, which the default path points at
-    $registryFile = (string) new ReflectionClass(BlockRegistry::class)->getFileName();
-
-    expect(\dirname($registryFile, 2).'/resources/registry/blocks.json')->toBeFile();
-});
-
-it('boots without a refusal when the page builder registers the same handle before or after it', function (): void {
-    // Register the page builder's copy on a registry both orders share
-    $registry = new BlockRegistry;
-    $registry->registerBlock('uamsweb_block_logo_list', 'aether-page-builder::uamsweb_block_logo_list');
-    ServiceProvider::registerWithPageBuilder($registry, logoListShippedBlocksFile('{"uamsweb_block_logo_list": {}}'));
-
-    // Expect the page builder's fieldset kept
-    expect($registry->handles(BlockRegistry::BLOCK))->toBe(['uamsweb_block_logo_list']);
 });
