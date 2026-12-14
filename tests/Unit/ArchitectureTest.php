@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use UAMSWeb\Aether\LogoList\ServiceProvider;
 use UAMSWeb\Aether\LogoList\Tests\Fixtures\Arch\KnownViolations;
 
 /**
@@ -15,14 +14,14 @@ use UAMSWeb\Aether\LogoList\Tests\Fixtures\Arch\KnownViolations;
  *
  * @command  vendor/bin/pest tests/Unit/ArchitectureTest.php
  */
-arch('only the service provider touches the filesystem or the network')
+arch('src does not touch the filesystem or the network')
     ->expect('UAMSWeb\Aether\LogoList')
     ->not->toUse(['file_get_contents', 'file_put_contents', 'fopen', 'fsockopen', 'stream_socket_client', 'curl_init'])
-    ->ignoring(['UAMSWeb\Aether\LogoList\Tests', ServiceProvider::class]);
+    ->ignoring('UAMSWeb\Aether\LogoList\Tests');
 
 // Control: the matcher sees a filesystem call where one is made
-arch('the filesystem rule sees the service provider read its shipped file')
-    ->expect(ServiceProvider::class)
+arch('the filesystem rule sees a read where one is made')
+    ->expect(KnownViolations::class)
     ->toUse('file_get_contents');
 
 arch('src calls no debugging function')
