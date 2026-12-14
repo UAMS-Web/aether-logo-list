@@ -14,7 +14,7 @@ Footer logos, the schema logo tags, the conversion of logos to raster images and
 
 ## Requirements
 
-PHP 8.4 or later and Statamic 6.35 or later, matching `composer.json`. `tests/Unit/ReadmeTest.php` fails when these drift from it.
+PHP 8.4 or later and Statamic 6.43.2 or later, matching `composer.json`. `tests/Unit/ReadmeTest.php` fails when these drift from it.
 
 The add-on also requires [`uams-web/aether-page-builder`](https://github.com/UAMS-Web/aether-page-builder), [`uams-web/aether-fieldtypes`](https://github.com/UAMS-Web/aether-fieldtypes) and [`uams-web/aether-shared`](https://github.com/UAMS-Web/aether-shared). A host serves the collections' blueprints from the add-on only with the `statamic/cms` patch in [`uams-web/patches-statamic-cms`](https://github.com/UAMS-Web/patches-statamic-cms) (UAMS-Web/patches-statamic-cms#6) until the upstream fix (statamic/cms#15881) ships.
 
