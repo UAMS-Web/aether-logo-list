@@ -10,7 +10,7 @@ See the [`design-decision-forks`](../.claude/rules/design-decision-forks.md) rul
 
 ## How to add an entry
 
-Oldest first, one entry per closed decision, so **a new entry is appended to the end of the file**. Keep it terse; the issue carries the depth. Each entry is preceded by exactly one blank line, which `scripts/check-decision-log-order.mjs` enforces along with the date order. The file is marked `merge=union` in `.gitattributes`, so two branches that each append an entry merge without a conflict.
+Oldest first, one entry per closed decision, so **a new entry is appended to the end of the file**. Keep it terse; the issue carries the depth. Each entry is preceded by exactly one blank line, which `.claude/skills/decision-log/scripts/check-decision-log-order.mjs` enforces along with the date order. The file is marked `merge=union` in `.gitattributes`, so two branches that each append an entry merge without a conflict.
 
 ```markdown
 ## YYYY-MM-DD: <short decision title> (<#issue or area>)
@@ -45,3 +45,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Moving the footer and schema logo code with the collections: it is read site-wide, and the add-on would then have to be installed for every site's footer to render. Registering the block unconditionally: the registry refuses a second fieldset for a handle, so the add-on would fail to boot against the page builder release that ships the block. Waiting for a page builder release before moving: it would hold this change on a release the owner cuts.
 
 **Companion.** `UAMS-Web/uams-statamic#1606`, `UAMS-Web/uams-statamic#1608` and `UAMS-Web/aether-page-builder#6`.
+
+## 2026-12-14: The `statamic/cms` floor is the oldest release the tests run on (UAMS-Web/aether-logo-list#95)
+
+**Decision.** `composer.json` requires `statamic/cms` `^6.43.2`.
+
+**Why.** `uams-web/patches-statamic-cms` requires one exact `statamic/cms` release, so the lowest-version compatibility job installed 6.43.2 and nothing older was ever tested. The constraint now matches what is tested.
+
+**Rejected.** Keeping `^6.35` and having that job install without the patch package. Keeping both and renaming the job to say what it tests.
+
+**Companion.** `UAMS-Web/aether-logo-list#95` and `UAMS-Web/aether-logo-list#100`.
