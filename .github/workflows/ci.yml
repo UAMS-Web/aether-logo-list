@@ -77,7 +77,8 @@ jobs:
       linux-only: true
       mutate-paths: src
       # Both suites run without a host application, so both are compared with the base branch.
-      changed-tests-paths: tests/Unit tests/Integration
+      # `tests/Fixtures` holds no test file; naming it keeps its changes on the pull request side.
+      changed-tests-paths: tests/Unit tests/Integration tests/Fixtures
 
   # Not in the chain: the repository's decision log has an order a person can break by hand.
   decision-log:
