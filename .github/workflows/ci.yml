@@ -79,6 +79,9 @@ jobs:
       # Both suites run without a host application, so both are compared with the base branch.
       # `tests/Fixtures` holds no test file; naming it keeps its changes on the pull request side.
       changed-tests-paths: tests/Unit tests/Integration tests/Fixtures
+      # Raises `statamic/cms` and its dependencies to the newest versions the constraint allows, in the runner only,
+      # then runs `composer stan` and `composer test` (UAMS-Web/aether-logo-list#124). The lock stays at the held 6.43.x.
+      compatibility-highest: true
 
   # Not in the chain: the repository's decision log has an order a person can break by hand.
   decision-log:
