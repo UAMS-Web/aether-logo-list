@@ -157,3 +157,27 @@ it('renders nothing when the block is missing a required field', function (): vo
     // Expect no items rendered
     expect(trim($html))->toBe('');
 });
+
+it('prints an item\'s plain text fields as text', function (): void {
+    seedLogoList();
+
+    // Add an item whose plain text fields hold typed markup and an entity
+    saveLogoEntry('logo_list_items', 'item-3', 'marked', [
+        'title' => 'Marked entry',
+        'logo_title' => 'Title<b>x</b>&amp;',
+        'logo_shortdescr' => 'Short<b>x</b>',
+        'logo_link' => '/marked',
+        'logo_link_text' => 'Link<b>x</b>',
+        'logos_item_categories' => ['cat-1'],
+    ]);
+
+    // Render the grid with short descriptions and links on
+    $html = renderLogoListBlock(['logo_list_shortdescr' => true, 'logo_list_links' => true, 'logo_list_links_target' => false]);
+
+    // Expect each value escaped once, and no typed tag in the page
+    expect($html)->toContain('Title&lt;b&gt;x&lt;/b&gt;&amp;')
+        ->toContain('Short&lt;b&gt;x&lt;/b&gt;')
+        ->toContain('Link&lt;b&gt;x&lt;/b&gt;')
+        ->not->toContain('<b>')
+        ->not->toContain('&amp;amp;');
+});
