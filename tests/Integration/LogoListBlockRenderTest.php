@@ -158,7 +158,7 @@ it('renders nothing when the block is missing a required field', function (): vo
     expect(trim($html))->toBe('');
 });
 
-it('prints an item\'s plain text fields as text', function (): void {
+it("prints an item's plain text fields as text", function (): void {
     seedLogoList();
 
     // Add an item whose plain text fields hold typed markup and an entity
