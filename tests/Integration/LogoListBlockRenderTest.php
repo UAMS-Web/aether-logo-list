@@ -281,3 +281,47 @@ it("prints the title of each of an item's labels when labels are on, and no labe
         ->and($on)->toContain('Industry')
         ->and($off)->not->toContain('item-label"')->not->toContain('Industry');
 });
+
+/**
+ * Add one item that has a link and a long description to the seeded two.
+ */
+function seedLinkedLogoItem(): void
+{
+    saveLogoEntry('logo_list_items', 'item-3', 'linked', [
+        'title' => 'Linked entry',
+        'logo_title' => 'Linked Corp',
+        'logo_link' => '/linked',
+        'logo_longdescr' => '<p>The long story.</p>',
+        'logos_item_categories' => ['cat-1'],
+    ]);
+}
+
+it('sets item-has-link on a linked item only when the links switch is on, in either layout', function (): void {
+    seedLogoList();
+    seedLinkedLogoItem();
+
+    // Render each layout with the links switch on and off
+    $gridOn = renderLogoListBlock(['logo_list_links' => true, 'logo_list_links_target' => false]);
+    $gridOff = renderLogoListBlock(['logo_list_links' => false, 'logo_list_links_target' => false]);
+    $verticalOn = renderLogoListBlock(['logo_list_layout' => 'vertical', 'logo_list_links' => true, 'logo_list_links_target' => false]);
+    $verticalOff = renderLogoListBlock(['logo_list_layout' => 'vertical', 'logo_list_links' => false, 'logo_list_links_target' => false]);
+
+    // Expect the class once, on the one item with a link, and never with the switch off
+    expect(substr_count($gridOn, 'item-has-link'))->toBe(1)
+        ->and(substr_count($verticalOn, 'item-has-link'))->toBe(1)
+        ->and($gridOff)->not->toContain('item-has-link')
+        ->and($verticalOff)->not->toContain('item-has-link');
+});
+
+it('sets item-has-longdescr on a vertical item with a long description, and nowhere else', function (): void {
+    seedLogoList();
+    seedLinkedLogoItem();
+
+    // Render the vertical and the grid layout
+    $vertical = renderLogoListBlock(['logo_list_layout' => 'vertical']);
+    $grid = renderLogoListBlock();
+
+    // Expect the class once in the vertical layout, for the one item with the text, and never in the grid
+    expect(substr_count($vertical, 'item-has-longdescr'))->toBe(1)
+        ->and($grid)->not->toContain('item-has-longdescr');
+});
