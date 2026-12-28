@@ -54,12 +54,13 @@
 
 					{{# Button Style and Color #}}
 
-						{{ $logo_list_item_button_class = 'btn btn-' + switch(
-							( 'block:background_color' == 'bg-white' ) => 'primary',
-							( 'block:background_color' == 'bg-gray' ) => 'primary',
-							( 'block:background_color' == 'bg-auto' ) => 'primary',
+						{{ $logo_list_item_button_color = switch(
+							( block:background_color == 'bg-white' ) => 'primary',
+							( block:background_color == 'bg-gray' ) => 'primary',
+							( block:background_color == 'bg-auto' ) => 'primary',
 							() => 'white',
 						) }}
+						{{ $logo_list_item_button_class = 'btn btn-' + $logo_list_item_button_color }}
 
 					{{ $logo_list_item_link_class = switch(
 						( block:logo_list_layout == 'grid' ) => 'stretched-link',

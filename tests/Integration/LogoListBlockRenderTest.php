@@ -325,3 +325,20 @@ it('sets item-has-longdescr on a vertical item with a long description, and nowh
     expect(substr_count($vertical, 'item-has-longdescr'))->toBe(1)
         ->and($grid)->not->toContain('item-has-longdescr');
 });
+
+it('colors the vertical layout button from the block background', function (string $background, string $button): void {
+    seedLogoList();
+    seedLinkedLogoItem();
+
+    // Render the vertical layout with links on over the background
+    $html = renderLogoListBlock(['logo_list_layout' => 'vertical', 'logo_list_links' => true, 'logo_list_links_target' => false, 'background_color' => $background]);
+
+    // Expect the one button to carry the color class, and not the other
+    expect($html)->toContain('btn btn-'.$button)
+        ->not->toContain('btn btn-'.($button === 'primary' ? 'white' : 'primary'));
+})->with([
+    'white background' => ['bg-white', 'primary'],
+    'gray background' => ['bg-gray', 'primary'],
+    'automatic background' => ['bg-auto', 'primary'],
+    'any other background' => ['bg-primary', 'white'],
+]);
