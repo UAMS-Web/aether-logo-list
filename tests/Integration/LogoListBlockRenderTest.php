@@ -181,3 +181,38 @@ it("prints an item's plain text fields as text", function (): void {
         ->not->toContain('<b>')
         ->not->toContain('&amp;amp;');
 });
+
+it("prints the block's heading in an h2 that the section's aria-labelledby names", function (): void {
+    seedLogoList();
+
+    // Render the block with its default heading
+    $html = renderLogoListBlock();
+
+    // Expect the heading text in an h2, and the section labelled by that h2's id
+    expect(preg_match('/<h2[^>]*\sid="([^"]+)"[^>]*>.*?Our Partners.*?<\/h2>/s', $html, $heading))->toBe(1)
+        ->and($html)->toContain('aria-labelledby="'.$heading[1].'"');
+});
+
+it('keeps the heading in the page but hides it visually when the block hides it', function (): void {
+    seedLogoList();
+
+    // Render the block with its heading hidden and no description
+    $html = renderLogoListBlock(['hide_block_heading' => true]);
+
+    // Expect the h2 present and screen-reader-only, and no visible module title
+    expect($html)->toMatch('/<h2[^>]*class="sr-only"[^>]*>.*?Our Partners.*?<\/h2>/s')
+        ->not->toContain('module-title');
+});
+
+it('prints the description under the heading, and no empty element without one', function (): void {
+    seedLogoList();
+
+    // Render the block with a description, then without one
+    $with = renderLogoListBlock(['block_description' => 'The groups we work with.']);
+    $without = renderLogoListBlock();
+
+    // Expect the description after the heading when set, and no description element when not
+    expect($with)->toContain('module-description')->toContain('The groups we work with.')
+        ->and((int) strpos($with, 'The groups we work with.'))->toBeGreaterThan((int) strpos($with, 'Our Partners'))
+        ->and($without)->not->toContain('module-description');
+});

@@ -217,6 +217,8 @@
 		:block_aria_label="block_heading"
 	}}
 		{{ partial:page_builder/components/container_row }}
+			{{# Print the heading and description the section's `aria-labelledby` points at (UAMS-Web/aether-logo-list#139) #}}
+			{{ partial:page_builder/components/block_header }}
 			<div class="col-12">
 				<div
 					class="{{

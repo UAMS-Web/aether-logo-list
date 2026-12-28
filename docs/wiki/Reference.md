@@ -31,7 +31,7 @@ The block is `uamsweb_block_logo_list`, in the page builder's Interactive group.
 | Sort Options | a group of sort options | name, ascending | See [Sorting](#sorting). |
 | Maximum Number of Items | a number | no limit | Caps the list. |
 
-The block also takes a heading, an optional description and a background color, as every page builder block does.
+The block also takes a heading, an optional description and a background color, as every page builder block does. The block prints the heading as an `h2` above the list, with the description under it when there is one. Hiding the heading keeps the `h2` in the page for screen readers and removes it from view. A block with no heading prints nothing.
 
 ## Sorting
 
