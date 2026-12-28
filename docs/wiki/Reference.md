@@ -20,16 +20,16 @@ The block is `uamsweb_block_logo_list`, in the page builder's Interactive group.
 | Display Logic for Categories | `any`, `all`, `not` | `any` | How several categories combine. |
 | Organizations Labels | label entries | none | Narrows the list to items carrying them. |
 | Display Logic for Organization Labels | `any`, `all`, `not` | `any` | How several labels combine. |
-| Featured list | on, off | off | Limits the list to three items and enlarges the logos. |
+| Featured list | on, off | off | Prints at most three items and enlarges the logos. |
 | List Layout | grid, vertical list | grid | The shape of the list. |
 | Grid Width | standard, wide, full | full | The width of the block. |
 | Always Display Organization Titles? | on, off | off | Shows each organization's name. |
-| Display Organization Labels? | on, off | off | Shows each item's labels. |
+| Display Organization Labels? | on, off | off | Prints the title of each of an item's labels. An item with no labels prints none. |
 | Display Short Descriptions? | on, off | off | Shows each item's short description. |
 | Enable Links to Organizations? | on, off | off | Links each logo to its organization. |
 | Open Links in New Window? | on, off | on | Opens those links in a new window. |
 | Sort Options | a group of sort options | name, ascending | See [Sorting](#sorting). |
-| Maximum Number of Items | a number | no limit | Caps the list. |
+| Maximum Number of Items | a number | no limit | Caps the list after sorting and filtering. Featured mode caps it at three, and a smaller number still applies. |
 
 The block also takes a heading, an optional description and a background color, as every page builder block does. The block prints the heading as an `h2` above the list, with the description under it when there is one. Hiding the heading keeps the `h2` in the page for screen readers and removes it from view. A block with no heading prints nothing.
 

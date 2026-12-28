@@ -216,3 +216,68 @@ it('prints the description under the heading, and no empty element without one',
         ->and((int) strpos($with, 'The groups we work with.'))->toBeGreaterThan((int) strpos($with, 'Our Partners'))
         ->and($without)->not->toContain('module-description');
 });
+
+/**
+ * Add two items to the seeded two, filed under the same category, so four match.
+ */
+function seedTwoMoreLogoItems(): void
+{
+    foreach ([['item-3', 'beta', 'Beta'], ['item-4', 'delta', 'Delta']] as [$id, $slug, $name]) {
+        saveLogoEntry('logo_list_items', $id, $slug, [
+            'title' => $name.' entry',
+            'logo_title' => $name.' Corp',
+            'logos_item_categories' => ['cat-1'],
+        ]);
+    }
+}
+
+it('prints no more items than the maximum, after sorting', function (): void {
+    seedLogoList();
+    seedTwoMoreLogoItems();
+
+    // Render four matching items sorted by entry title with a maximum of two
+    $html = renderLogoListBlock(['logo_list_max' => 2]);
+
+    // Expect the first two in the chosen order and neither of the others
+    expect($html)->toContain('Acme Corp')->toContain('Beta Corp')
+        ->not->toContain('Delta Corp')->not->toContain('Zeta Corp');
+});
+
+it('prints every matching item when the block has no maximum', function (): void {
+    seedLogoList();
+    seedTwoMoreLogoItems();
+
+    // Render four matching items with no maximum
+    $html = renderLogoListBlock();
+
+    // Expect all four
+    expect($html)->toContain('Acme Corp')->toContain('Beta Corp')->toContain('Delta Corp')->toContain('Zeta Corp');
+});
+
+it('prints at most three items in Featured mode, also with a larger maximum', function (): void {
+    seedLogoList();
+    seedTwoMoreLogoItems();
+
+    // Render four matching items in Featured mode with no maximum, then with a maximum of five
+    $unlimited = renderLogoListBlock(['logo_list_featured' => true]);
+    $larger = renderLogoListBlock(['logo_list_featured' => true, 'logo_list_max' => 5]);
+
+    // Expect the first three only in both, and a smaller maximum to still apply
+    expect($unlimited)->toContain('Delta Corp')->not->toContain('Zeta Corp')
+        ->and($larger)->toContain('Delta Corp')->not->toContain('Zeta Corp')
+        ->and(renderLogoListBlock(['logo_list_featured' => true, 'logo_list_max' => 1]))
+        ->toContain('Acme Corp')->not->toContain('Beta Corp');
+});
+
+it("prints the title of each of an item's labels when labels are on, and no label element otherwise", function (): void {
+    seedLogoList();
+
+    // Render with labels on, then off
+    $on = renderLogoListBlock(['logo_list_labels' => true]);
+    $off = renderLogoListBlock();
+
+    // Expect the label title once, for the one item that has a label, and no label element with labels off
+    expect(substr_count($on, 'class="item-label"'))->toBe(1)
+        ->and($on)->toContain('Industry')
+        ->and($off)->not->toContain('item-label"')->not->toContain('Industry');
+});
