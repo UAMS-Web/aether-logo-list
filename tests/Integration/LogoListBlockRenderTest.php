@@ -190,7 +190,7 @@ it("prints the block's heading in an h2 that the section's aria-labelledby names
 
     // Expect the heading text in an h2, and the section labelled by that h2's id
     expect(preg_match('/<h2[^>]*\sid="([^"]+)"[^>]*>.*?Our Partners.*?<\/h2>/s', $html, $heading))->toBe(1)
-        ->and($html)->toContain('aria-labelledby="'.$heading[1].'"');
+        ->and($html)->toContain('aria-labelledby="'.($heading[1] ?? '').'"');
 });
 
 it('keeps the heading in the page but hides it visually when the block hides it', function (): void {
