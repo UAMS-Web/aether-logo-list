@@ -131,8 +131,12 @@
 
 					{{ /if }}
 				</h3>
-				{{ if block:logo_list_labels && logo_list_item:logo_label }}
-					<p class="item-label">{{ logo_list_item:logo_label | sanitize | widont }}</p>
+				{{ if block:logo_list_labels && logos_item_labels }}
+					<div class="item-labels">
+						{{ logos_item_labels }}
+							<p class="item-label">{{ title | sanitize | widont }}</p>
+						{{ /logos_item_labels }}
+					</div>
 				{{ /if }}
 				{{ if ( block:logo_list_layout == 'grid' ) && block:logo_list_shortdescr && logo_list_item:logo_shortdescr }}
 					<p class="item-text">{{ logo_list_item:logo_shortdescr | sanitize | widont }}</p>

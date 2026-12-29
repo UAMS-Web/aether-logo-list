@@ -207,6 +207,14 @@
 		{{ $logo_list_sort = $logo_list_sort ?? void }}
 	{{ /if }}
 
+	{{# Limit the list to the maximum number of items, and to three in Featured mode (UAMS-Web/aether-logo-list#140) #}}
+	{{ if $block_valid }}
+		{{ $logo_list_limit = ( logo_list_max > 0 ) ? logo_list_max : null }}
+		{{ if logo_list_featured && ( !$logo_list_limit || $logo_list_limit > 3 ) }}
+			{{ $logo_list_limit = 3 }}
+		{{ /if }}
+	{{ /if }}
+
 {{# Render the Block #}}
 {{ if $block_valid }}
 	{{ block_id = {page_builder_block_auto_id} }}
@@ -234,6 +242,8 @@
 							from="logo_list_items"
 
 							:sort="$logo_list_sort"
+
+							:limit="$logo_list_limit"
 
 							{{# `logos_item_categories` (UAMS-Web/uams-statamic-archive#1863) and `logos_item_labels` (UAMS-Web/uams-statamic-archive#2533) are
 								structured collections, not taxonomies, so each filter is an
