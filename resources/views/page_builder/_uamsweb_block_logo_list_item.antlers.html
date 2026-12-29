@@ -17,7 +17,7 @@
 			'item-has-title' => $logo_list_heading_show_query,
 			'item-has-label' => ( block:logo_list_labels && logos_item_labels ),
 			'item-has-shortdescr' => ( block:logo_list_layout == 'grid' && block:logo_list_shortdescr && logo_list_item:logo_shortdescr ),
-			'item-has-longdescr' => ( block:logo_list_layout == 'vertical' && block:logo_list_longdescr && logo_list_item:logo_longdescr ),
+			'item-has-longdescr' => ( block:logo_list_layout == 'vertical' && logo_list_item:logo_longdescr ),
 			'item-has-link' => ( block:logo_list_links && logo_link ),
 			'item-has-logo' => logo_list_item:logo_image
 		] | classes | collapse_whitespace }}
