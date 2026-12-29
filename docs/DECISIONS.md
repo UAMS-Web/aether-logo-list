@@ -65,3 +65,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Keeping the guard and testing it against a list that names the block: it keeps support for `v0.1.x`, which the floor now excludes.
 
 **Companion.** `UAMS-Web/aether-logo-list#93`.
+
+## 2026-12-28: `Enable Links to Organizations?` applies to a grid (UAMS-Web/aether-logo-list#141)
+
+**Decision.** The setting decides whether an item is linked in the grid layout as it does in the vertical list: an item is linked only when the setting is on and the item has a link. The setting defaults to off.
+
+**Why.** In the plugin this add-on replaces (`UAMSWP-Logo-List` `v2.0.3`, read, not run) an item is linked only when the setting is on and the item has a link, in both layouts. The importer copies the setting, so applying it in a grid keeps an imported grid as it was on the old site.
+
+**Rejected.** Hiding the setting for a grid, so a grid always links: imported grids with the setting off would gain links the old site never had. Cost accepted: a grid left on the default (off) loses its links; the change itself is `UAMS-Web/aether-logo-list#148`.
+
+**Companion.** `UAMS-Web/aether-logo-list#141`.
