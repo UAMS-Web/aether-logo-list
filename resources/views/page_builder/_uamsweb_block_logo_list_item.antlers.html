@@ -116,7 +116,7 @@
 					{{ $logo_list_item_title_class | attribute:class }}
 					{{ $logo_list_item_title_id | attribute:id }}
 				>
-					{{ if ( block:logo_list_layout == 'grid' && logo_list_item:logo_link ) }}
+					{{ if ( block:logo_list_layout == 'grid' && block:logo_list_links && logo_list_item:logo_link ) }}
 						<a
 							{{ logo_list_item:logo_link | attribute:href }}
 							{{ $logo_list_item_link_target | attribute:target }}

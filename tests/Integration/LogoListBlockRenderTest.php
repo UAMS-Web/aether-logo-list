@@ -342,3 +342,49 @@ it('colors the vertical layout button from the block background', function (stri
     'automatic background' => ['bg-auto', 'primary'],
     'any other background' => ['bg-primary', 'white'],
 ]);
+
+it('links a grid item only when the links switch is on and the item has a link', function (): void {
+    seedLogoList();
+    seedLinkedLogoItem();
+
+    // Render the grid with the switch on, then off
+    $on = renderLogoListBlock(['logo_list_links' => true, 'logo_list_links_target' => false]);
+    $off = renderLogoListBlock(['logo_list_links' => false, 'logo_list_links_target' => false]);
+
+    // Expect one anchor, on the one item with a link, and none with the switch off
+    expect(substr_count($on, '<a'))->toBe(1)
+        ->and($on)->toContain('href="/linked"')->toContain('stretched-link')
+        ->and($off)->not->toContain('<a')->not->toContain('href=')->not->toContain('stretched-link');
+});
+
+it('prints no hidden link text in a grid with the links switch off', function (): void {
+    seedLogoList();
+    saveLogoEntry('logo_list_items', 'item-3', 'linked', [
+        'title' => 'Linked entry',
+        'logo_title' => 'Linked Corp',
+        'logo_link' => '/linked',
+        'logo_link_text' => 'Learn About Our Relationship',
+        'logos_item_categories' => ['cat-1'],
+    ]);
+
+    // Render the grid with the switch on, then off
+    $on = renderLogoListBlock(['logo_list_links' => true, 'logo_list_links_target' => false]);
+    $off = renderLogoListBlock(['logo_list_links' => false, 'logo_list_links_target' => false]);
+
+    // Expect the text with the switch on, and neither the text nor its container with it off
+    expect($on)->toContain('Learn About Our Relationship')
+        ->and($off)->not->toContain('Learn About Our Relationship')->not->toContain('link-container');
+});
+
+it('links a vertical item as before, only when the links switch is on', function (): void {
+    seedLogoList();
+    seedLinkedLogoItem();
+
+    // Render the vertical layout with the switch on, then off
+    $on = renderLogoListBlock(['logo_list_layout' => 'vertical', 'logo_list_links' => true, 'logo_list_links_target' => false]);
+    $off = renderLogoListBlock(['logo_list_layout' => 'vertical', 'logo_list_links' => false, 'logo_list_links_target' => false]);
+
+    // Expect one button link with the switch on, and no anchor with it off
+    expect(substr_count($on, 'href="/linked"'))->toBe(1)->and($on)->toContain('btn btn-primary')
+        ->and($off)->not->toContain('<a')->not->toContain('href=');
+});

@@ -26,7 +26,7 @@ The block is `uamsweb_block_logo_list`, in the page builder's Interactive group.
 | Always Display Organization Titles? | on, off | off | Shows each organization's name. |
 | Display Organization Labels? | on, off | off | Prints the title of each of an item's labels. An item with no labels prints none. |
 | Display Short Descriptions? | on, off | off | Shows each item's short description. |
-| Enable Links to Organizations? | on, off | off | Links each logo to its organization. |
+| Enable Links to Organizations? | on, off | off | Links an item that has a link to its organization, in both layouts. With it off, no item is linked in either layout, and a grid prints no hidden link text. |
 | Open Links in New Window? | on, off | on | Opens those links in a new window. |
 | Sort Options | a group of sort options | name, ascending | See [Sorting](#sorting). |
 | Maximum Number of Items | a number | no limit | Caps the list after sorting and filtering. Featured mode caps it at three, and a smaller number still applies. |
