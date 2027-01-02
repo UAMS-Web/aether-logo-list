@@ -10,7 +10,7 @@ Open the **Logos, Item Category** collection and add an entry. Its title is the 
 
 Open the **Logo List Item** collection and add an entry. Fill in:
 
-- **Name of Organization** and **Logo of Organization**, which the block shows.
+- **Name of Organization** and **Logo of Organization**. The block shows the logo; the name is read by screen readers, and is visible when **Always Display Organization Titles?** is on.
 - **Categories**: select the category from step 1.
 - **URL for Organization**, if the logo should link somewhere.
 
