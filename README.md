@@ -4,7 +4,7 @@ A Statamic add-on (`uams-web/aether-logo-list`) for logo lists. It holds the log
 
 ## What it holds
 
-- The three collections, with their blueprints served from the add-on under the handles the site used: `logo_list_items` (`logo_list_item`), `logos_item_categories` (`logos_item_category`) and `logos_item_labels` (`logos_item_label`). A host's own copy of a blueprint, or a Control Panel edit, wins over the add-on's. Collection definitions, routes and entries stay in the host's content, so every handle and route is unchanged.
+- The three collections, with their blueprints served from the add-on under the handles the site used: `logo_list_items` (`logo_list_item`), `logos_item_categories` (`logos_item_category`) and `logos_item_labels` (`logos_item_label`). An override in the host's `resources/blueprints/vendor/collections/<collection>/`, which a Control Panel edit writes, wins over the add-on's; a copy in `resources/blueprints/collections/<collection>/` is not read. Collection definitions, routes and entries stay in the host's content, so every handle and route is unchanged.
 - The Logo List page builder block, `uamsweb_block_logo_list`: its fieldset, served as `aether-logo-list::uamsweb_block_logo_list`, and its two views under `page_builder`. The add-on registers the block with [the page builder](https://github.com/UAMS-Web/aether-page-builder) in the Interactive group. It requires page builder 0.2 or later, the first release that does not ship the block itself.
 - The query scopes `logo_items_in_categories` and `logo_items_with_labels`, which the block's `collection` tag chains to filter by category and label under any, not and all logic, and the listener that mirrors an item's `order_values` pairs to sortable `order_value__<key>` fields on save.
 
