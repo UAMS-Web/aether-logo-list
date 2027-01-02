@@ -81,3 +81,5 @@ final class EntryReferenceFilter
         return in_array($resolved, ['not', 'all'], true) ? $resolved : 'any';
     }
 }
+
+// Trial of the failing-tests outcome.
