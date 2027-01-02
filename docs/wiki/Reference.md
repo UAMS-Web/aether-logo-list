@@ -2,7 +2,7 @@ What the add-on provides: three collections, the Logo List block, two query scop
 
 ## Collections
 
-The add-on serves the blueprints of three collections under the handles the sites already use. Collection definitions, routes and entries stay in the host's content. A blueprint copy in the host, or a Control Panel edit, wins over the add-on's.
+The add-on serves the blueprints of three collections under the handles the sites already use. Collection definitions, routes and entries stay in the host's content. An override in the host's `resources/blueprints/vendor/collections/<collection>/`, which a Control Panel edit writes, wins over the add-on's; a copy in `resources/blueprints/collections/<collection>/` is not read.
 
 | Collection | Blueprint | Holds |
 | --- | --- | --- |
@@ -20,18 +20,20 @@ The block is `uamsweb_block_logo_list`, in the page builder's Interactive group.
 | Display Logic for Categories | `any`, `all`, `not` | `any` | How several categories combine. |
 | Organizations Labels | label entries | none | Narrows the list to items carrying them. |
 | Display Logic for Organization Labels | `any`, `all`, `not` | `any` | How several labels combine. |
-| Featured list | on, off | off | Prints at most three items and enlarges the logos. |
+| Should this list be featured more prominently than other lists on the page? | on, off | off | Prints at most three items and enlarges the logos. |
 | List Layout | grid, vertical list | grid | The shape of the list. |
-| Grid Width | standard, wide, full | full | The width of the block. |
-| Always Display Organization Titles? | on, off | off | Shows each organization's name. |
+| Grid Width | standard, wide, full | full | Grid only. The width of the block. |
+| Always Display Organization Titles? | on, off | off | Grid only. Shows each organization's name; with it off, the name shows only for an item with no logo and is otherwise read by screen readers alone. |
 | Display Organization Labels? | on, off | off | Prints the title of each of an item's labels. An item with no labels prints none. |
-| Display Short Descriptions? | on, off | off | Shows each item's short description. |
+| Display Short Descriptions? | on, off | off | Grid only. Shows each item's short description; a vertical list shows the long description instead. |
 | Enable Links to Organizations? | on, off | off | Links an item that has a link to its organization, in both layouts. With it off, no item is linked in either layout, and a grid prints no hidden link text. |
-| Open Links in New Window? | on, off | on | Opens those links in a new window. |
+| Open Links in New Window? | on, off | on | Opens those links in a new window, unless an item's **Link Target** says otherwise. |
 | Sort Options | a group of sort options | name, ascending | See [Sorting](#sorting). |
 | Maximum Number of Items | a number | no limit | Caps the list after sorting and filtering. Featured mode caps it at three, and a smaller number still applies. |
 
-The block also takes a heading, an optional description and a background color, as every page builder block does. The block prints the heading as an `h2` above the list, with the description under it when there is one. Hiding the heading keeps the `h2` in the page for screen readers and removes it from view. A block with no heading prints nothing.
+The block also takes a heading, an optional description and a background color, as every page builder block does. The block prints the heading as an `h2` above the list, with the description under it when there is one. Hiding the heading keeps the `h2` in the page for screen readers and removes it from view. A block with no heading prints nothing. It can also end with a link to more, set under **Linking Block to More**.
+
+A logo's alternative text is empty, because the item's heading already names the organization.
 
 ## Sorting
 
