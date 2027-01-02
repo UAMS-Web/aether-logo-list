@@ -95,7 +95,7 @@
 						{{# SVG scales natively, so it needs no server-side resizing — render a
 							single <img> (no <picture>/srcset/Glide). Width comes from the layout;
 							CSS keeps the intrinsic ratio and caps the max width (UAMS-Web/uams-statamic-archive#72). #}}
-						<img class="item-img-svg" src="{{ logo_list_item:logo_image:url }}" alt="{{ ( logo_list_item:logo_title ?? '' ) | sanitize }} logo" width="{{ $logo_list_image_width_lg }}" />
+						<img class="item-img-svg" src="{{ logo_list_item:logo_image:url }}" alt="" width="{{ $logo_list_image_width_lg }}" />
 					{{ else }}
 					<picture>
 						<source srcset="{{ glide :src="logo_list_item:logo_image:url" :w="$logo_list_image_width_xxl" :h="$logo_list_image_width_xxl" }}, {{ glide :src="logo_list_item:logo_image:url" :w="( $logo_list_image_width_xxl * 2 )" :h="( $logo_list_image_width_xxl * 2 )" }} 2x" media="(min-width: 1921px)">
@@ -106,7 +106,7 @@
 						<source srcset="{{ glide :src="logo_list_item:logo_image:url" :w="$logo_list_image_width_xs" :h="$logo_list_image_width_xs" }}, {{ glide :src="logo_list_item:logo_image:url" :w="( $logo_list_image_width_md * 2 )" :h="( $logo_list_image_width_md * 2 )" }} 2x" media="(min-width: 576px)">
 						<source srcset="{{ glide :src="logo_list_item:logo_image:url" :w="$logo_list_image_width_xxs" :h="$logo_list_image_width_xxs" }}, {{ glide :src="logo_list_item:logo_image:url" :w="( $logo_list_image_width_xxs * 2 )" :h="( $logo_list_image_width_xxs * 2 )" }} 2x" media="(min-width: 1px)">
 						{{# Fallback #}}
-						<img src="{{ glide :src="logo_list_item:logo_image:url" :w="$logo_list_image_width_lg" :h="$logo_list_image_width_lg" }}" alt="{{ ( logo_list_item:logo_title ?? '' ) | sanitize }} logo" />
+						<img src="{{ glide :src="logo_list_item:logo_image:url" :w="$logo_list_image_width_lg" :h="$logo_list_image_width_lg" }}" alt="" />
 					</picture>
 					{{ /if }}
 				</div>
